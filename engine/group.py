@@ -17,6 +17,7 @@ moratorium, no outage).
 
 CLI: python -m engine.group --showcase | --group showcase --scenario fast_run [--severity high] [--ring-fence DAY]
      [--decide restrict_transfers cap 2] [--decide group_support early 1]
+     python -m engine.group --system [KEY] [--path early_foltf]
 """
 
 from __future__ import annotations
@@ -449,7 +450,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--system", metavar="KEY", nargs="?", const="",
                         help="two unrelated banks of config/systems.yaml (no key: the showcase "
                              "system, with its scenario); --path sets the first bank's decisions")
-    parser.add_argument("--path", help="with --system: decision path of the bank the scenario hits")
+    parser.add_argument("--path", help="with --system: decision path of the bank the scenario hits "
+                                       "(default: the showcase's `path` in config/systems.yaml; "
+                                       "act_late for no decisions)")
     parser.add_argument("--scenario", help="scenario of the entity under stress")
     parser.add_argument("--stressed", choices=GROUP_ENTITIES, default=PARENT)
     parser.add_argument("--severity", choices=SEVERITY_LEVELS, default="central",
@@ -494,7 +497,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             parser.error("give --scenario with --system KEY")
         group, college = system.pair(config, key)
         args.group = key
-        own = {args.stressed: choices_of(config.decisions.paths[args.path or show.compare_path])}
+        own = {args.stressed: choices_of(config.decisions.paths[args.path or show.path])}
     else:
         if args.scenario is None:
             parser.error("give --scenario, or --showcase")

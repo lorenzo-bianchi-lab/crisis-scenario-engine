@@ -86,6 +86,19 @@ def test_an_action_on_the_first_bank_changes_the_second_banks_path():
     assert late.subsidiary.rows[1]["deposits_total"] == early.subsidiary.rows[1]["deposits_total"]
 
 
+def test_the_command_line_runs_the_showcase_path_when_no_path_is_given(capsys):
+    from engine.group import main
+
+    def printed(*options: str) -> str:
+        assert main(["--system", *options]) == 0
+        return capsys.readouterr().out
+
+    default = printed()
+    assert default == printed("--path", SHOW.path)
+    assert default != printed("--path", SHOW.compare_path)
+    assert "Resolution: bail-in" in default.splitlines()[1]
+
+
 def test_the_mixed_pair_shows_it_too_at_half_the_link():
     late, early = run("mixed", "act_late"), run("mixed", "early_foltf")
     stages = lambda result: dict(dict(result.stage_days)[SUBSIDIARY])  # noqa: E731
