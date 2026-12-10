@@ -190,7 +190,7 @@ A test enforces it: every number in a team's document, and on a team's page in a
 
 Each inject states the day, weekday and time; the recipient and the sender; the figures in the recipient's information set; and, where a decision is due, the options, the deadline, who should be consulted and informed, and where each option leads. Injects carry a purpose (advance, challenge, control: Handbook, par. 128). The pack contains, per team, the inject sheets and a briefing; for the control team, the main events list, role cards for five simulated stakeholders, the full-information timeline and the decision points; and a mock bank dossier, rules of play and a session plan. Every document is labelled SIMULATION (par. 174).
 
-The wording of injects, role cards and expected responses is a draft by this project. It has not been reviewed by a practitioner and carries no legal references.
+The wording of injects, role cards and expected responses is a draft by this project. It has not been reviewed by a practitioner. Where an inject or a control team document names a decision, a stage or a resolution figure, it carries a legal reference for orientation only (section 10).
 
 ### 8.3 Live exercise and closing report
 
