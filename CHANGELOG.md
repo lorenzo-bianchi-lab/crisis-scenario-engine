@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.1 (2026-12-10)
+
+Documentation fixes, a command-line default and a test. The model and the app are unchanged.
+
+**Documentation**
+- METHODOLOGY (section 8.2) and LIMITS (*The exercise script*): the injects and the control team documents carry legal references for orientation (METHODOLOGY, section 10); the sentence saying they carry none is gone.
+- LIMITS (*Simple funding*): no intragroup funding for a single bank; a cross-border group has intragroup transfers.
+- LIMITS (*Cross-border group*): the joint decision of the college is recorded and changes nothing in the model; it was listed as not built.
+
+**Command line**
+- `python -m engine.group --system` without `--path` runs the showcase path of `config/systems.yaml` (early FoLtF, then bail-in), as the app does; it used to run with no decisions. `--path act_late` gives the run with no decisions.
+
+**Tests**
+- The slider timing test is a local benchmark: one second stays the target; between one and two seconds it passes with a warning, and it fails only above two seconds.
+- One more test, for the command-line default.
+
 ## v1.0 (2026-11-27)
 
 First public release. A prototype from a university project (ESCP Business School, MiM), released for anyone running crisis simulation exercises between authorities.

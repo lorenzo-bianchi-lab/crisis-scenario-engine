@@ -78,13 +78,13 @@ It is not a supervisory model, a stress test, an early-warning system or a forec
 
 ## Project status
 
-**Prototype, version 1.0.** University project, released publicly for anyone running crisis simulation exercises.
+**Prototype, version 1.0.1.** University project, released publicly for anyone running crisis simulation exercises.
 
 - The texts of injects, role cards, rules of play and coordination steps are drafts and **have not been reviewed by a practitioner**.
 - The legal references are partly marked "to be confirmed".
 - The AI-drafted replies are **prepared, not tested with a real model**.
 - The Word documents were opened in Word by the author and render correctly; their content and structure are also tested.
-- 1,959 automated tests run locally (`.venv/bin/pytest -q`, about 12 minutes); a fast subset runs on every push.
+- 1,960 automated tests run locally (`.venv/bin/pytest -q`, about 12 minutes); a fast subset runs on every push.
 
 ## The EBA Handbook
 
@@ -114,4 +114,4 @@ University project, ESCP Business School, MiM. Lorenzo Bianchi.
 
 See [CITATION.cff](CITATION.cff); GitHub shows it under *Cite this repository*.
 
-> Bianchi, L. (2026). *Crisis Scenario Engine* (Version 1.0) [Computer software]. University project, ESCP Business School, MiM. https://github.com/Lorenzo-bianchi-lab/crisis-scenario-engine
+> Bianchi, L. (2026). *Crisis Scenario Engine* (Version 1.0.1) [Computer software]. University project, ESCP Business School, MiM. https://github.com/Lorenzo-bianchi-lab/crisis-scenario-engine

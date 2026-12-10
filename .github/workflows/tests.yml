@@ -2,7 +2,7 @@ name: tests
 
 # A fast subset on every push and pull request: the model, its sanity checks, the stored
 # fingerprint of 216 runs, the configuration and the two-bank engine. The full suite
-# (1,959 tests, with the app and the documents) runs locally: .venv/bin/pytest -q
+# (1,960 tests, with the app and the documents) runs locally: .venv/bin/pytest -q
 on:
   push:
   pull_request:

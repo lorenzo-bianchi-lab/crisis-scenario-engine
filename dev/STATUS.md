@@ -1,31 +1,32 @@
 # STATUS
 
-Last completed: **v1.0 preparation: a public project** (2026-11-27). University project (ESCP Business School, MiM), released publicly for anyone running crisis simulation exercises. Done before: M0-M6, SPEC_V2 A-D and F, SPEC_V3 G, H, I, E, F (group and system-wide), K (prepared, not tested with a real model), SPEC_UI UI-1 to UI-4, the demo round, the Word documents round. Not built: phase J.
+Last completed: **v1.0.1: documentation fixes, a command-line default, a test** (2026-12-10). Before it: v1.0, a public project (2026-11-27), a university project (ESCP Business School, MiM) released for anyone running crisis simulation exercises. Done before: M0-M6, SPEC_V2 A-D and F, SPEC_V3 G, H, I, E, F (group and system-wide), K (prepared, not tested with a real model), SPEC_UI UI-1 to UI-4, the demo round, the Word documents round. Not built: phase J.
 
-## What was built
-- **Framing**: every statement that the tool was made for, presented to or demoed to the EBA is gone (README, docs, development notes). The EBA Handbook (EBA/REP/2025/20) and EU law stay as cited public sources.
-- **Legal references** (`docs/LEGAL_REFERENCES.md`, section "How to use them in the tool"):
-  - `config/legal.yaml` holds the table (23 rows: concept, reference, status) and the switch `show: true`; `engine/legal.py` turns the tool's concepts into a "Reference:" line. Status B shows "(to be confirmed)"; the valuation row "(paragraph to be confirmed)"; ELA shows its row's words and no article.
-  - Shown on: injects (inject sheets, team pages, console), the control team pack (resolution summary, decision points, a page with the whole table and the note), the dossier's liability stack, the closing report, the decision cards of the single-bank and group consoles, the group control pack and report (colleges).
-  - Switch: *Show legal references* on the Prepare and Deliver pages (an exercise keeps the setting it started with); `--no-legal-references` on the command line. A tab *Legal references* under *Assumptions and limits*.
-  - Article 128c is cited on the home page and in METHODOLOGY as context only (why such exercises exist), with "in cross-border situations". METHODOLOGY and LIMITS have one paragraph each.
-- **Layout**: `dev/` holds CLAUDE.md, the specs, the plans and this file. The Handbook PDF is removed; README links to the EBA page. No code read it.
-- **Screenshots** retaken (37 views at both sizes) and a hero image of the live console; packs regenerated in `exports/packs/`.
-- **Public project files**: README rewritten for a stranger, LICENSE (MIT), CITATION.cff, CHANGELOG.md, `.github/workflows/tests.yml` (fast subset: 915 tests in about 20 seconds), badges. Repository description and topics set on GitHub.
-- **Account rename**: remote and links on `Lorenzo-bianchi-lab`; the repository's commit address is the new noreply address.
+## What was built in v1.0.1
+- **METHODOLOGY 8.2 and LIMITS, *The exercise script***: "carry no legal references" is gone; where an inject or a control team document names a decision, a stage or a resolution figure it carries a reference for orientation (METHODOLOGY, section 10).
+- **LIMITS, *Simple funding***: no intragroup funding for a single bank; a cross-border group has intragroup transfers (see below).
+- **LIMITS, *Cross-border group***: the joint decision of the college is recorded and changes nothing in the model. It was still listed as "Not built", against METHODOLOGY 9.1 and the CHANGELOG.
+- **`python -m engine.group --system` without `--path`** runs the showcase's `path` of `config/systems.yaml` (early FoLtF, bail-in), as the app opens; it used to run `compare_path` (act_late, no decisions). `--help` says so; `--path act_late` gives the run with no decisions.
+- **Slider timing test** (`tests/test_app.py`): a local benchmark. Target 1 second, limit 2 seconds: under the target it passes, between the two it passes with a warning, above the limit it fails.
+- **Version 1.0.1**: CHANGELOG entry; `version` and `date-released` in CITATION.cff (affiliation unchanged); README project status and citation; test count 1,960 in README, METHODOLOGY and the workflow comment.
 
 ## How to run
 - App: `./start.sh` | Tests: `.venv/bin/pytest -q` | Packs: see README, "Without the app"
 
 ## Acceptance, with real output
-- `tests/test_legal.py`, 9 tests: the file equals the table of `docs/LEGAL_REFERENCES.md` (23 rows); no article is cited in any template outside it (config, engine, app); every "Reference:" part in the 112 documents of the three packs is one of the file's references; references sit where the concepts are; the closing report and the team pages carry them; with the switch off no reference and no article appear in any document or team page; the app shows them, and a new exercise started with the switch off shows none; the Assumptions tab lists the whole table.
-- **`pytest -q` -> 1959 passed in one clean run (12 min 3 s).** A run before it had two failures, both expected: the Assumptions page has one more tab and one more table; the two tests were updated, then the whole suite was run again.
+- `tests/test_system.py::test_the_command_line_runs_the_showcase_path_when_no_path_is_given`: `--system` prints the same as `--system --path early_foltf`, not the same as `--path act_late`; first line "Online bank X (first bank): Resolution: bail-in, last day 4, deposits lost 12.5%".
+- Timing test: the warning branch and the failure branch were checked by lowering the target and the limit by hand ("re-runs took [0.93]s: slower than the 0.001s target"; "re-runs took [0.98]s, limit 0.002s").
+- **`pytest -q` -> 1960 passed in one clean run (13 min 10 s), no warnings** (the slider re-run was under one second).
+
+## From v1.0 (kept)
+- Legal references from `config/legal.yaml` only (23 rows, from `docs/LEGAL_REFERENCES.md`, compiled by the author), with a switch in the app and `--no-legal-references`.
+- `dev/` holds CLAUDE.md, the specs, the plans and this file; the Handbook PDF is not in the repository (README links to the EBA page).
+- Public project files: README, LICENSE (MIT), CITATION.cff, CHANGELOG.md, `.github/workflows/tests.yml` (fast subset, about 915 tests in 20 seconds).
+- The Word documents were opened in Word by the author and render correctly (2026-11-27); no PDF conversion here (no LibreOffice on this machine).
 
 ## Deviations and choices
-- **No code read the Handbook PDF**: there was no code path to keep working. README says where to download it.
-- Concepts with no row get no reference: recovery stage, payments default, public statement, recovery options, decisions of the group other than the college.
-- Not shown in the main events list (already 11 columns): its injects carry the reference on the inject sheets.
-- The Word documents were opened in Word by the author and render correctly (2026-11-27); no PDF conversion was run here (no LibreOffice on this machine).
+- The LIMITS sentence on the college's joint decision was not in the list of fixes; it was corrected because it contradicted METHODOLOGY and the CHANGELOG.
+- The timing test takes both forms asked for: one second stays the target, two seconds is the limit that fails.
 
 ## Open questions
 - From before: decisions taken after FoLtF in design by objective; wording and legal references need a practitioner's review.

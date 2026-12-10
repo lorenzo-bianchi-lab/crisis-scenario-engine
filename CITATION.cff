@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "Crisis Scenario Engine"
-version: "1.0"
-date-released: 2026-11-27
+version: "1.0.1"
+date-released: 2026-12-10
 license: MIT
 abstract: >-
   The day-by-day script of a bank crisis for a simulation exercise between authorities:
